@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓文單字閃卡 - Day 2</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .container { width: 90%; max-width: 400px; text-align: center; }
+        .card { background-color: #ffffff; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 20px; position: relative; }
+        .card-content { font-size: 2.5rem; font-weight: bold; color: #2c3e50; }
+        .card-sub { font-size: 1rem; color: #e74c3c; margin-bottom: 10px; }
+        .hidden { display: none; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        button { flex: 1; padding: 12px; margin: 0 5px; border: none; border-radius: 8px; background-color: #3498db; color: white; cursor: pointer; }
+        /* 喇叭按鈕樣式 */
+        .speaker-btn { background: none; border: 2px solid #3498db; color: #3498db; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 1.2rem; margin-top: 10px; }
+        .speaker-btn:hover { background-color: #3498db; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="progress" style="margin-bottom:10px;">學習進度：1 / 15</div>
+    <div class="card" id="flashcard" onclick="flipCard()">
+        <div id="frontSide">
+            <div class="card-content" id="koreanWord">손님</div>
+            <button class="speaker-btn" onclick="speak(event)">🔊</button>
+        </div>
+        <div id="backSide" class="hidden">
+            <div class="card-sub" id="wordSub">名詞 (N)</div>
+            <div class="card-content" id="wordMeaning" style="font-size: 1.5rem;">客人、顧客</div>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button onclick="prevCard()">上一張</button>
+        <button onclick="nextCard()">下一張</button>
+    </div>
+</div>
+
+<script>
+    const vocabData = [
+        { kr: "손님", sub: "名詞 (N)", meaning: "客人、顧客" },
+        { kr: "휴가", sub: "名詞 (N)", meaning: "休假、假期" },
+        { kr: "취미", sub: "名詞 (N)", meaning: "興趣、愛好" },
+        { kr: "점심", sub: "名詞 (N)", meaning: "午餐、中午" },
+        { kr: "재료", sub: "名詞 (N)", meaning: "材料、原料" },
+        { kr: "항상", sub: "副詞 (Adv)", meaning: "總是、一直" },
+        { kr: "빌딩", sub: "名詞 (N)", meaning: "大樓、建築物" },
+        { kr: "오층", sub: "名詞 (N)", meaning: "五樓" },
+        { kr: "... 에서 ... 까지", sub: "助詞", meaning: "從……到……" },
+        { kr: "올해", sub: "名詞 (N)", meaning: "今年" },
+        { kr: "며칠", sub: "名詞 (N)", meaning: "幾號、幾天" },
+        { kr: "근처", sub: "名詞 (N)", meaning: "附近" },
+        { kr: "피다", sub: "動詞 (V)", meaning: "(花)開；抽(菸)" },
+        { kr: "호수", sub: "名詞 (N)", meaning: "湖泊 / 號碼" },
+        { kr: "바로", sub: "副詞 (Adv)", meaning: "馬上、正是" }
+    ];
+
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function speak(event) {
+        event.stopPropagation(); // 防止觸發翻轉卡片
+        const text = vocabData[currentIndex].kr;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ko-KR'; // 設定為韓語
+        speechSynthesis.speak(utterance);
+    }
+
+    function updateCard() {
+        const item = vocabData[currentIndex];
+        document.getElementById("koreanWord").innerText = item.kr;
+        document.getElementById("wordSub").innerText = item.sub;
+        document.getElementById("wordMeaning").innerText = item.meaning;
+        document.getElementById("progress").innerText = `學習進度：${currentIndex + 1} / ${vocabData.length}`;
+        isFlipped = false;
+        document.getElementById("frontSide").classList.remove("hidden");
+        document.getElementById("backSide").classList.add("hidden");
+    }
+
+    function flipCard() {
+        isFlipped = !isFlipped;
+        document.getElementById("frontSide").classList.toggle("hidden", isFlipped);
+        document.getElementById("backSide").classList.toggle("hidden", !isFlipped);
+    }
+
+    function nextCard() { currentIndex = (currentIndex + 1) % vocabData.length; updateCard(); }
+    function prevCard() { currentIndex = (currentIndex - 1 + vocabData.length) % vocabData.length; updateCard(); }
+</script>
+</body>
+</html>
