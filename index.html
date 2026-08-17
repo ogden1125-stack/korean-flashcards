@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的語言學習閃卡中心</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .menu-container {
+            width: 100%;
+            max-width: 500px;
+        }
+        .card-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #34495e;
+        }
+        .desc {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .arrow {
+            font-size: 1.2rem;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📚 我的語言學習閃卡</h1>
+
+    <div class="menu-container">
+        <!-- 未來可以新增 Day 1 或其他語言 -->
+        <a href="vocab_day2.html" class="card-item">
+            <div>
+                <div class="title">韓文單字閃卡 - Day 2</div>
+                <div class="desc">包含 15 個實用生活名詞、副詞與發音注意</div>
+            </div>
+            <div class="arrow">➔</div>
+        </a>
+    </div>
+
+</body>
+</html>
